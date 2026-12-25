@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from apps.accounts.views import StaffLoginView, StaffListCreateView, StaffDetailView
 from apps.tenants.views import PublicStoreLookupView, MyStoreSettingsView
 from apps.catalog.views import BarcodeLookupView, ProductListCreateView, ProductDetailView
@@ -20,4 +20,5 @@ urlpatterns = [
     path("api/catalog/lookup-barcode/<str:barcode>/", BarcodeLookupView.as_view()),
     path("api/catalog/products/", ProductListCreateView.as_view()),
     path("api/catalog/products/<uuid:product_id>/", ProductDetailView.as_view()),
+    path("api/pos/", include("apps.pos.urls")),
 ]

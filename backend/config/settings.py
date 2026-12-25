@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.operations",
     "apps.trust",
+    "apps.pos",
 ]
 
 MIDDLEWARE = [

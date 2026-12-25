@@ -19,12 +19,12 @@ class AuditLog(TenantModel):
         indexes = [models.Index(fields=["store", "-created_at"])]
 
     def save(self, *args, **kwargs):
-        if not self._state.adding:
-            raise PermissionError("AuditLog is strictly append-only and cannot be modified.")
+        if self.pk and AuditLog.objects.filter(pk=self.pk).exists():
+            raise PermissionError("AuditLog is immutable and cannot be modified.")
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        raise PermissionError("AuditLog cannot be deleted.")
+        raise PermissionError("AuditLog is immutable and cannot be deleted.")
 
 
 class ExceptionInboxItem(TenantModel):
